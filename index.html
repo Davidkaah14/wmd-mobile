@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Politique héritée par la page affichée (cadre srcdoc) en plus de la sienne : scripts et styles en ligne et images ou polices
+     incluses pour elle ; cette page-ci n'a aucun script en ligne et n'insère jamais de HTML (loader.js : textContent seulement). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0F1B2D">
+<title>WMD</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="bar" id="bar" hidden>
+  <strong id="bar-date"></strong>
+  <span id="bar-time" class="muted"></span>
+  <button type="button" id="lock">Verrouiller</button>
+</header>
+<main id="home">
+  <img src="icons/icon-192.png" alt="" class="logo">
+  <h1>WMD</h1>
+  <p class="muted">Instantané chiffré produit par le PC. Lecture seule ; rien n'est envoyé.</p>
+  <p id="kept" class="muted"></p>
+  <label class="btn primary" for="file">Ouvrir l'instantané</label>
+  <input type="file" id="file" hidden>
+  <form id="unlock" hidden autocomplete="off">
+    <label for="phrase">Phrase de passe</label>
+    <input type="password" id="phrase" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+    <button type="submit" class="btn primary" id="go">Déverrouiller</button>
+  </form>
+  <p id="progress" class="muted" role="status"></p>
+  <p id="error" class="error" role="alert"></p>
+  <footer>
+    <p class="muted" id="app-version"></p>
+    <button type="button" class="btn" id="update">Mettre à jour l'application</button>
+    <p class="muted" id="update-msg" role="status"></p>
+  </footer>
+</main>
+<script src="version.js"></script>
+<script src="store.js"></script>
+<script src="vendor/scrypt-js-3.0.1/scrypt.js"></script>
+<script src="loader.js"></script>
+</body>
+</html>

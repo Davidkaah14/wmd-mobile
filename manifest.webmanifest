@@ -1,0 +1,41 @@
+{
+  "name": "WMD",
+  "short_name": "WMD",
+  "description": "Instantané chiffré du tableau de bord WMD, produit par le PC (lecture seule).",
+  "lang": "fr",
+  "start_url": "/wmd-mobile/",
+  "scope": "/wmd-mobile/",
+  "display": "standalone",
+  "background_color": "#0F1B2D",
+  "theme_color": "#0F1B2D",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "share_target": {
+    "action": "/wmd-mobile/partage",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "fichier",
+          "accept": [
+            "application/octet-stream",
+            ".wmdt",
+            "*/*"
+          ]
+        }
+      ]
+    }
+  },
+  "id": "/wmd-mobile/"
+}
