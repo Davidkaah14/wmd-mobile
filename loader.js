@@ -116,7 +116,8 @@
       pending = buffer;
       $("kept").textContent = "Fichier choisi : " + file.name + " (" + Math.round(file.size / 1024) + " Ko, chiffré).";
       $("unlock").hidden = false;
-      $("phrase").focus();
+      $("phrase").focus({ preventScroll: true });  // l'empreinte, au-dessus, reste à l'écran
+      $("phrase").scrollIntoView({ block: "nearest" });
     }).catch(function (error) { fail(error.message); });
   }
 
@@ -157,7 +158,9 @@
   $("update").addEventListener("click", update);
   window.WMD_TELEPHONE = { header: header, decrypt: decrypt };  // fonctions pures (aucun secret), appelées par les tests
   var app = self.WMD_APP || {};
-  $("app-version").textContent = "Application " + (app.version || "?") + " · empreinte " + (app.empreinte || "?").slice(0, 16);
+  // comme telephone.grouped côté PC : 16 premiers caractères par groupes de 4 (« 7b78 c6f2 034d b378 »)
+  $("app-print").textContent = app.empreinte ? app.empreinte.slice(0, 16).match(/.{4}/g).join(" ") : "inconnue";
+  $("app-version").textContent = "version " + (app.version || "?");
   showKept();
   // portée : le sous-dossier publié (/wmd-mobile/), écrit dans version.js à la construction
   if (navigator.serviceWorker) navigator.serviceWorker.register("sw.js", { scope: app.base || "./" }).catch(function () { /* hors https : pas de hors ligne */ });

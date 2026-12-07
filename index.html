@@ -22,7 +22,10 @@
 <main id="home">
   <img src="icons/icon-192.png" alt="" class="logo">
   <h1>WMD</h1>
-  <p class="muted">Instantané chiffré produit par le PC. Lecture seule ; rien n'est envoyé.</p>
+  <!-- Empreinte du code de l'application, à comparer à celle imprimée par « wmd telephone application » avant de taper la
+       phrase de passe : en haut, pour rester visible clavier ouvert. -->
+  <p class="app-id" id="app-id">Empreinte de l'application <strong id="app-print">?</strong> <span id="app-version"></span></p>
+  <p class="muted intro">Instantané chiffré produit par le PC. Lecture seule ; rien n'est envoyé.</p>
   <p id="kept" class="muted"></p>
   <label class="btn primary" for="file">Ouvrir l'instantané</label>
   <input type="file" id="file" hidden>
@@ -34,7 +37,6 @@
   <p id="progress" class="muted" role="status"></p>
   <p id="error" class="error" role="alert"></p>
   <footer>
-    <p class="muted" id="app-version"></p>
     <button type="button" class="btn" id="update">Mettre à jour l'application</button>
     <p class="muted" id="update-msg" role="status"></p>
   </footer>
