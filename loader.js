@@ -64,6 +64,17 @@
     showKept();
   }
 
+  /* Mise en page du téléphone garantie (10/12/2026) : si Chrome affiche la page plus large que l'écran (« Version pour ordinateur »,
+     980 px réduits à l'écran : blocs côte à côte, texte minuscule), l'application est agrandie à la largeur réelle de l'écran ; la page
+     de l'instantané est alors composée à cette largeur (mise en page mobile, texte lisible). Sans effet dans le cas normal. */
+  function fitToScreen() {
+    var physical = window.screen && window.screen.width ? Math.min(window.screen.width, window.screen.height || window.screen.width) : 0;
+    var ratio = physical ? document.documentElement.clientWidth / physical : 1;
+    document.documentElement.style.zoom = ratio > 1.15 ? String(ratio) : "";
+  }
+  fitToScreen();
+  window.addEventListener("resize", fitToScreen);
+
   function show(result) {
     var c = result.content, hours = (Date.now() - new Date(c.cree_le).getTime()) / 3600000, page = c.page;
     $("bar-date").textContent = "Instantané du " + dmy(c.cree_le) + " à " + c.cree_le.slice(11, 16) + (hours > STALE_H ? " — plus de 24 h" : "");
