@@ -123,6 +123,7 @@
 
   function showKept() {
     window.WMD_STORE.get().then(function (kept) {
+      if (pending) return;  // un fichier a été choisi pendant la lecture : son formulaire reste affiché
       if (!kept) { $("kept").textContent = "Aucun instantané gardé sur ce téléphone."; $("unlock").hidden = true; return; }
       var at = kept.recu_le;
       $("kept").textContent = "Dernier fichier gardé (chiffré), reçu le " + dmy(at) + " à " + new Date(at).toTimeString().slice(0, 5) + ".";
