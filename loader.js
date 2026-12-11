@@ -55,7 +55,22 @@
     return /<head[^>]*>/i.test(page) ? page.replace(/<head[^>]*>/i, function (head) { return head + meta; }) : meta + page;
   }
 
+  /* Plein écran du tambour (11/12/2026) : la page de l'instantané, dans son cadre isolé, ne peut pas toucher à l'historique ; l'application
+     ajoute une entrée quand la page ouvre un plein écran et lui relaie le geste retour (qui referme le plein écran, sans quitter l'application). */
+  var pleinPushed = false;
+  window.addEventListener("message", function (e) {
+    if (!frame || e.source !== frame.contentWindow || !e.data) return;
+    if (e.data.wmdPlein === "ouvert" && !pleinPushed) { history.pushState({ wmdPlein: 1 }, ""); pleinPushed = true; }
+    if (e.data.wmdPlein === "ferme" && pleinPushed) { pleinPushed = false; history.back(); }
+  });
+  window.addEventListener("popstate", function () {
+    if (!pleinPushed) return;
+    pleinPushed = false;
+    if (frame) frame.contentWindow.postMessage({ wmdRetour: 1 }, "*");
+  });
+
   function lock() {
+    if (pleinPushed) { pleinPushed = false; history.back(); }
     if (frame) { frame.remove(); frame = null; }
     pending = null;
     $("bar").hidden = true;
